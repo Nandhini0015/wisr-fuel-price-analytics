@@ -1,0 +1,36 @@
+
+import os
+import snowflake.connector
+from dotenv import load_dotenv
+
+# Load environment variables from .env
+load_dotenv()
+
+conn = snowflake.connector.connect(
+    account=os.getenv("SNOWFLAKE_ACCOUNT"),
+    user=os.getenv("SNOWFLAKE_USER"),
+    password=os.getenv("SNOWFLAKE_PASSWORD"),
+    warehouse=os.getenv("SNOWFLAKE_WAREHOUSE"),
+    database=os.getenv("SNOWFLAKE_DATABASE"),
+    schema=os.getenv("SNOWFLAKE_SCHEMA"),
+    role=os.getenv("SNOWFLAKE_ROLE")
+)
+
+try:
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT
+            CURRENT_ACCOUNT(),
+            CURRENT_USER(),
+            CURRENT_ROLE(),
+            CURRENT_WAREHOUSE(),
+            CURRENT_DATABASE(),
+            CURRENT_SCHEMA()
+    """)
+
+    print("Snowflake connection successful!")
+    print(cursor.fetchone())
+
+finally:
+    cursor.close()
+    conn.close()

@@ -1,0 +1,13 @@
+
+version: 2
+
+sources:
+  - name: fuelwatch_bronze
+    database: FUEL_ANALYTICS
+    schema: BRONZE
+    tables:
+      - name: raw_fuelwatch_prices
+        description: "Bronze table containing live FuelWatch API data"
+
+      - name: raw_fuelwatch_historical
+        description: "Bronze table containing historical FuelWatch CSV data"

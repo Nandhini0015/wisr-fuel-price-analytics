@@ -1,0 +1,29 @@
+
+version: 2
+
+models:
+  - name: stg_fuelwatch_prices
+    description: "Cleaned and standardised WA FuelWatch price data."
+
+    columns:
+      - name: STATION_ID
+        description: "Source station identifier."
+        data_tests:
+          - not_null
+
+      - name: PRODUCT_CODE
+        data_tests:
+          - not_null
+
+      - name: PRICE
+        description: "Fuel price in cents per litre."
+        data_tests:
+          - not_null
+
+      - name: EFFECTIVE_DATE
+        data_tests:
+          - not_null
+
+      - name: BATCH_ID
+        data_tests:
+          - not_null

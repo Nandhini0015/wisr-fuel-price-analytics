@@ -1,0 +1,35 @@
+# Credentials
+.env
+.env.*
+
+# Python environment
+fuel_price_analytics/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Large source data
+data/
+*.csv
+*.parquet
+
+# dbt generated files
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+dbt_project/dbt_internal_packages/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Snowflake connection test output
+*.log
+
+
+
