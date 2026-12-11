@@ -11,7 +11,7 @@ WITH fuelwatch_businesses AS (
         TRIM(COALESCE(LOCATION, SUBURB)) AS LOCATION_NAME,
         TRIM(POSTCODE) AS FUELWATCH_POSTCODE
 
-    FROM {{ ref('fct_fuelwatch_prices') }}
+    FROM {{ ref('int_fuelwatch_prices') }}
 
     WHERE TRADING_NAME IS NOT NULL
 
@@ -60,7 +60,7 @@ abr_ranked AS (
                 RECORD_UPDATED_DATE DESC
         ) AS MATCH_RANK
 
-    FROM {{ ref('stg_abr_business_matches') }}
+    FROM {{ ref('int_abr_business_matches') }}
 
 ),
 

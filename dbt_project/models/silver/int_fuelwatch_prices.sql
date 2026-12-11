@@ -15,28 +15,21 @@ WITH live_data AS (
         SUBURB,
         STATE,
         POSTCODE,
-
         PRODUCT_CODE,
         PRODUCT,
         PRICE,
         EFFECTIVE_DATE,
-
         SOURCE_NAME,
         SOURCE_PROVIDER,
         SOURCE_FETCHED_AT,
         CAST(NULL AS VARCHAR) AS SOURCE_FILE,
-
         INGESTED_AT,
         BATCH_ID,
-
         INVALID_PRICE_FLAG,
-
         'LIVE_API' AS SOURCE_TYPE,
-
         CAST(NULL AS VARCHAR) AS LOCATION,
         CAST(NULL AS VARCHAR) AS AREA_DESCRIPTION,
         CAST(NULL AS VARCHAR) AS REGION_DESCRIPTION
-
     FROM {{ ref('stg_fuelwatch_prices') }}
 
 ),
@@ -52,28 +45,21 @@ historical_data AS (
         CAST(NULL AS VARCHAR) AS SUBURB,
         CAST(NULL AS VARCHAR) AS STATE,
         POSTCODE,
-
         CAST(NULL AS VARCHAR) AS PRODUCT_CODE,
         PRODUCT,
         PRICE,
         EFFECTIVE_DATE,
-
         SOURCE_NAME,
         CAST(NULL AS VARCHAR) AS SOURCE_PROVIDER,
         CAST(NULL AS TIMESTAMP_TZ) AS SOURCE_FETCHED_AT,
         SOURCE_FILE,
-
         INGESTED_AT,
         BATCH_ID,
-
         INVALID_PRICE_FLAG,
-
         'HISTORICAL_CSV' AS SOURCE_TYPE,
-
         LOCATION,
         AREA_DESCRIPTION,
         REGION_DESCRIPTION
-
     FROM {{ ref('stg_fuelwatch_historical') }}
 
 ),

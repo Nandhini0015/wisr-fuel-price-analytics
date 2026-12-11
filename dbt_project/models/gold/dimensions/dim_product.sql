@@ -7,7 +7,7 @@ WITH products AS (
         TRIM(STANDARD_PRODUCT) AS STANDARD_PRODUCT,
         TRIM(PRODUCT) AS SOURCE_PRODUCT
 
-    FROM {{ ref('fct_fuelwatch_prices') }}
+    FROM {{ ref('int_fuelwatch_prices') }}
 
     WHERE STANDARD_PRODUCT IS NOT NULL
 

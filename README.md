@@ -139,15 +139,21 @@ Main tables:
 - RAW_ABR_MATCHES
 - ETL_LOAD_AUDIT
 
+### Staging Layer
+
+The Staging layer ingests and prepares raw source data for downstream transformations. It performs initial data type handling, column standardization, and basic data cleaning while retaining the source-level structure.
+
+Models:
+- STG_FUELWATCH_HISTORICAL
+- STG_FUELWATCH_PRICES
+
 ### Silver Layer
 
 Applies standardization and combines historical and live fuel price data.
 
 Models:
-- STG_FUELWATCH_HISTORICAL
-- STG_FUELWATCH_PRICES
-- FCT_FUELWATCH_PRICES
-- STG_ABR_BUSINESS_MATCHES
+- INT_FUELWATCH_PRICES
+- INT_ABR_BUSINESS_MATCHES
 
 Transformations include:
 - Standardizing product descriptions.

@@ -10,7 +10,7 @@ WITH locations AS (
         UPPER(TRIM(AREA_DESCRIPTION)) AS AREA_DESCRIPTION,
         UPPER(TRIM(REGION_DESCRIPTION)) AS REGION_DESCRIPTION
 
-    FROM {{ ref('fct_fuelwatch_prices') }}
+    FROM {{ ref('int_fuelwatch_prices') }}
 
     WHERE COALESCE(STATE, LOCATION, SUBURB) IS NOT NULL
 

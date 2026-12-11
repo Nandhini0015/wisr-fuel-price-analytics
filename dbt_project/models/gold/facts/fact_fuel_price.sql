@@ -6,7 +6,7 @@
 WITH source_data AS (
 
     SELECT *
-    FROM {{ ref('fct_fuelwatch_prices') }}
+    FROM {{ ref('int_fuelwatch_prices') }}
 
 ),
 
@@ -63,12 +63,10 @@ final AS (
         PRODUCT_KEY,
         LOCATION_KEY,
         BUSINESS_KEY,
-
         EFFECTIVE_DATE,
         STANDARD_PRODUCT,
         PRODUCT AS SOURCE_PRODUCT,
         PRICE,
-
         TRADING_NAME,
         BRAND,
         ADDRESS,
