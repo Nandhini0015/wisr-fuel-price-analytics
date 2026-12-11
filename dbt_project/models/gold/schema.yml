@@ -1,0 +1,90 @@
+version: 2
+
+models:
+
+  - name: dim_date
+    description: "Date dimension for fuel price reporting."
+    columns:
+      - name: DATE_KEY
+        tests:
+          - unique
+          - not_null
+      - name: FULL_DATE
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_product
+    description: "Standardized fuel product dimension."
+    columns:
+      - name: PRODUCT_KEY
+        tests:
+          - unique
+          - not_null
+      - name: STANDARD_PRODUCT
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_location
+    description: "Fuel station location dimension."
+    columns:
+      - name: LOCATION_KEY
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_business
+    description: "Business and ABR enrichment dimension."
+    columns:
+      - name: BUSINESS_KEY
+        tests:
+          - unique
+          - not_null
+      - name: ABR_MATCH_STATUS
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['MATCHED', 'UNMATCHED']
+
+  - name: fact_fuel_price
+    description: "One row per fuel price observation."
+    columns:
+      - name: FUEL_PRICE_KEY
+        tests:
+          - unique
+          - not_null
+
+      - name: DATE_KEY
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: DATE_KEY
+
+      - name: PRODUCT_KEY
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: PRODUCT_KEY
+
+      - name: LOCATION_KEY
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_location')
+              field: LOCATION_KEY
+
+      - name: BUSINESS_KEY
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_business')
+              field: BUSINESS_KEY
+
+      - name: IS_VALID_PRICE
+        tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]

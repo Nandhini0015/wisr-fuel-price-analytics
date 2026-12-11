@@ -1,0 +1,36 @@
+
+{{ config(materialized='table', schema='GOLD') }}
+
+WITH locations AS (
+
+    SELECT DISTINCT
+        UPPER(TRIM(STATE)) AS STATE,
+        UPPER(TRIM(COALESCE(LOCATION, SUBURB))) AS LOCATION_NAME,
+        TRIM(POSTCODE) AS POSTCODE,
+        UPPER(TRIM(AREA_DESCRIPTION)) AS AREA_DESCRIPTION,
+        UPPER(TRIM(REGION_DESCRIPTION)) AS REGION_DESCRIPTION
+
+    FROM {{ ref('fct_fuelwatch_prices') }}
+
+    WHERE COALESCE(STATE, LOCATION, SUBURB) IS NOT NULL
+
+)
+
+SELECT
+    MD5(
+        CONCAT(
+            COALESCE(STATE, ''), '|',
+            COALESCE(LOCATION_NAME, ''), '|',
+            COALESCE(POSTCODE, ''), '|',
+            COALESCE(AREA_DESCRIPTION, ''), '|',
+            COALESCE(REGION_DESCRIPTION, '')
+        )
+    ) AS LOCATION_KEY,
+
+    STATE,
+    LOCATION_NAME,
+    POSTCODE,
+    AREA_DESCRIPTION,
+    REGION_DESCRIPTION
+
+FROM locations

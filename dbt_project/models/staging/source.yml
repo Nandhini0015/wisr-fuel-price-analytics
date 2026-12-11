@@ -11,3 +11,6 @@ sources:
 
       - name: raw_fuelwatch_historical
         description: "Bronze table containing historical FuelWatch CSV data"
+            
+      - name: raw_abr_matches
+        description: "Bronze table containing ABR business name matching results"
