@@ -75,14 +75,12 @@ final AS (
         COALESCE(LOCATION, SUBURB) AS LOCATION_NAME,
         STATE,
         POSTCODE,
-
         SOURCE_TYPE,
         STATION_ID,
         PRODUCT_CODE,
         SOURCE_FILE,
         BATCH_ID,
         INGESTED_AT,
-
         NOT COALESCE(INVALID_PRICE_FLAG, FALSE) AS IS_VALID_PRICE
 
     FROM prepared
